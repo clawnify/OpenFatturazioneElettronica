@@ -12,8 +12,8 @@ importers:
         specifier: ^0.2.1
         version: 0.2.1(@hono/zod-openapi@0.18.4(hono@4.12.27)(zod@3.25.76))(@phosphor-icons/react@2.1.10(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(hono@4.12.27)(react@19.2.7)
       '@clawnify/connections':
-        specifier: ^0.2.2
-        version: 0.2.2
+        specifier: ^0.8.3
+        version: 0.8.3
       '@hono/zod-openapi':
         specifier: ^0.18.0
         version: 0.18.4(hono@4.12.27)(zod@3.25.76)
@@ -167,14 +167,14 @@ packages:
       react:
         optional: true
 
-  '@clawnify/connections@0.2.2':
-    resolution: {integrity: sha512-dRPVXa3oqdNuCd/GcVvoGLJGe7Zrh+k3Nx6J6Xjcmr3VoABiN6E9Mw+nEbqH7qilHGiprLhPfc/OtHJ5tpZM1Q==}
+  '@clawnify/connections@0.8.3':
+    resolution: {integrity: sha512-E2M3rjtuc0tQnZ7YolU0q+1wHRj6MLq1bFEU02cpckjx2trsFd1Lsad/sMlsIDOxbJHud/Y+IIxHWNGqMu2Ntw==}
 
   '@clawnify/db@0.4.2':
     resolution: {integrity: sha512-s+G/5bDVFx7Na8WVETfl8EhyPcbmgs5LIE1TsM0vGUOAtPihQGlVX1xpfmg5lsMv8+OChKaHsZIMnzpXY8pyAw==}
 
-  '@clawnify/integrations@0.2.2':
-    resolution: {integrity: sha512-st7m8+zszpskeaj599kepIz8LSX0ASTkJThJ7gNGuOG7Ra9sn3ui+1P9kkKo8opYOXGOnLxYpAX2n8zRKkY26w==}
+  '@clawnify/integrations@0.5.1':
+    resolution: {integrity: sha512-snwqN5YHfjuO7yP8I1eSSZQDB7UFozsAUiY1zWG2SF9rjs3RS9Vb9Jsj945kNmuYuJ+slu6/D5ZjSmOvc+h+Mw==}
 
   '@clawnify/routes@0.2.2':
     resolution: {integrity: sha512-+s7gjRyH8bmIUHQDHmmwGyUeEcV5m+IoWEYr2tLiWdVW7WKlFlgeKIuJ61vW9mc9k4TizL+B+Tg8qJ72zAbvOA==}
@@ -2147,9 +2147,9 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@clawnify/connections@0.2.2':
+  '@clawnify/connections@0.8.3':
     dependencies:
-      '@clawnify/integrations': 0.2.2
+      '@clawnify/integrations': 0.5.1
 
   '@clawnify/db@0.4.2':
     dependencies:
@@ -2185,7 +2185,7 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@clawnify/integrations@0.2.2': {}
+  '@clawnify/integrations@0.5.1': {}
 
   '@clawnify/routes@0.2.2(@hono/zod-openapi@0.18.4(hono@4.12.27)(zod@3.25.76))(hono@4.12.27)':
     dependencies:
