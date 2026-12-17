@@ -14,7 +14,7 @@ It **rides Fatture in Cloud's SdI-accredited pipeline** — Fatture in Cloud cre
 
 - **Panoramica** — outstanding total, overdue total, and last-30-days billed, at a glance.
 - **Scadute** — every overdue invoice, oldest-overdue first, with days late and amount.
-- **Fatture** — recent issued invoices with payment status (pagata / da incassare / scaduta).
+- **Fatture** — issued invoices with payment status (pagata / da incassare / scaduta). It reads up to the newest 2,000 invoices; on a larger account the dashboard and the API say the older ones are left out.
 - **JSON API** — `GET /api/invoices`, `/api/overdue`, `/api/state` return the same computed numbers the dashboard shows, ready for an agent.
 
 ## Connect

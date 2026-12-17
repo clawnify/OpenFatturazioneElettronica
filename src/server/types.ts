@@ -44,6 +44,8 @@ export interface InvoicesReport {
   preview: boolean;
   company: string | null;
   invoices: Invoice[];
+  /** True when the account is larger than one report reads: older invoices are not in the list or the totals. */
+  truncated: boolean;
   totals: Totals;
   generatedAt: string;
 }

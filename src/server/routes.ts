@@ -29,11 +29,12 @@ function totalsOf(invoices: Invoice[]): Totals {
 async function buildReport(env: Bindings): Promise<InvoicesReport> {
   const provider = await FicProvider.create(env);
   if (!provider) return sampleReport();
-  const invoices = await provider.listInvoices();
+  const { invoices, truncated } = await provider.listInvoices();
   return {
     preview: false,
     company: provider.companyName,
     invoices,
+    truncated,
     totals: totalsOf(invoices),
     generatedAt: new Date().toISOString(),
   };
@@ -72,6 +73,7 @@ api.get("/api/overdue", async (c) => {
       preview: report.preview,
       company: report.company,
       overdue,
+      truncated: report.truncated,
       totalOverdue: report.totals.overdue,
       currency: report.totals.currency,
       generatedAt: report.generatedAt,
