@@ -28,6 +28,7 @@ interface Report {
   preview: boolean;
   company: string | null;
   invoices: Invoice[];
+  truncated: boolean;
   totals: Totals;
 }
 
@@ -139,6 +140,12 @@ export function App() {
       {report?.preview && (
         <div className="mb-6 rounded-lg border border-border bg-warning-tint px-4 py-3 text-sm text-warning">
           Dati di esempio. Collega il tuo account Fatture in Cloud dalla dashboard per vedere le tue fatture reali.
+        </div>
+      )}
+
+      {report?.truncated && (
+        <div className="mb-6 rounded-lg border border-border bg-warning-tint px-4 py-3 text-sm text-warning">
+          Account molto grande: vedi le fatture più recenti. Le più vecchie non sono incluse negli elenchi e nei totali.
         </div>
       )}
 

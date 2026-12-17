@@ -85,6 +85,7 @@ export function sampleReport(now = Date.now()): InvoicesReport {
     preview: true,
     company: "La tua azienda",
     invoices,
+    truncated: false,
     totals: totalsOf(invoices, now),
     generatedAt: new Date(now).toISOString(),
   };

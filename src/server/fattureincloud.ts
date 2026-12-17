@@ -9,6 +9,7 @@
 // touches the regulated FatturaPA/SdI pipeline itself.
 
 import { connect, isConnected, type ConnectionsEnv, type GenericClient } from "@clawnify/connections";
+import { fetchAllPages } from "./paging";
 import type { Invoice, Payment, PaymentStatus } from "./types";
 
 const SERVICE = "fattureincloud";
@@ -36,7 +37,13 @@ interface FicDoc {
 
 interface FicListResponse {
   data?: FicDoc[];
+  last_page?: number;
 }
+
+/** The API's largest page. */
+const PER_PAGE = 100;
+// shortcut: 20 pages (2,000 invoices) a report; filter server-side with `q` for bigger accounts.
+const MAX_PAGES = 20;
 
 interface FicCompaniesResponse {
   data?: { companies?: { id: number; name?: string }[] } | null;
@@ -116,12 +123,19 @@ export class FicProvider {
     return new FicProvider(client, first.id, first.name ?? null);
   }
 
-  /** Most recent issued invoices, newest first, normalized with payment state. */
-  async listInvoices(perPage = 100): Promise<Invoice[]> {
+  /**
+   * Issued invoices, newest first, normalized with payment state. Reads every page up
+   * to MAX_PAGES; `truncated` says an older invoice was left out.
+   */
+  async listInvoices(): Promise<{ invoices: Invoice[]; truncated: boolean }> {
     const today = new Date();
-    const res = (await this.client.get(
-      `/c/${this.companyId}/issued_documents?type=invoice&fieldset=detailed&sort=-date&per_page=${perPage}`,
-    )) as FicListResponse;
-    return (res.data ?? []).map((doc) => mapDoc(doc, today));
+    const { items, truncated } = await fetchAllPages<FicDoc>(
+      (page) =>
+        this.client.get(
+          `/c/${this.companyId}/issued_documents?type=invoice&fieldset=detailed&sort=-date&page=${page}&per_page=${PER_PAGE}`,
+        ) as Promise<FicListResponse>,
+      { perPage: PER_PAGE, maxPages: MAX_PAGES, key: (doc) => doc.id },
+    );
+    return { invoices: items.map((doc) => mapDoc(doc, today)), truncated };
   }
 }
